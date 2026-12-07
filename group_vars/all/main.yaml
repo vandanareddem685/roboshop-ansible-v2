@@ -3,3 +3,13 @@ ansible_password: "{{ vault_ansible_password }}"
 mysql_root_password: "{{ vault_mysql_root_password }}"
 rabbitmq_user: "{{ vault_rabbitmq_user }}"
 rabbitmq_password: "{{ vault_rabbitmq_password }}"
+
+mongodb_host: mongodb.practicedaws92s.online
+redis_host: redis.practicedaws92s.online
+mysql_host: mysql.practicedaws92s.online
+rabbitmq_host: rabbitmq.practicedaws92s.online
+catalogue_host: catalogue.practicedaws92s.online
+user_host: user.practicedaws92s.online
+cart_host: cart.practicedaws92s.online
+shipping_host: shipping.practicedaws92s.online
+payment_host: payment.practicedaws92s.online
