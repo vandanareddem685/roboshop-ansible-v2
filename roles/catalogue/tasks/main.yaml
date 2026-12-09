@@ -1,6 +1,6 @@
 - name: print variables
   debug:
-    msg: COURSE is {{ course }}, DURATAION is {{ duration }}
+    msg: COURSE is {{ course }}, DURATAION is {{ duration }}, TRAINER is {{ trainer }}
 
 
 - name: application setup
