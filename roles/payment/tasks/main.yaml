@@ -3,17 +3,17 @@
     name: common
     tasks_from: app-setup
 
-- name: insstall python
+- name: python setup
   include_role:
     name: common
     tasks_from: python
 
-- name: copy payment service
+- name: systemd setup
   include_role:
     name: common
     tasks_from: systemd-setup
 
-- name: restart service
+- name: restart application
   include_role:
     name: common
     tasks_from: restart
