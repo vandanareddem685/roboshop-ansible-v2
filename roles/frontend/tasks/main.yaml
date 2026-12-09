@@ -6,31 +6,31 @@
     name: nginx
     state: present
 
-- name: enable and start nginx
+- name: start and enable nginx
   service:
     name: nginx
     state: started
     enabled: yes
 
-- name: find the files inside the directory
+- name: Find all contents inside the directory
   ansible.builtin.find:
-    paths: /usr/share/nginx/html
+    paths: /usr/share/nginx/html/
     recurse: true
     hidden: true
     file_type: any
   register: directory_contents
 
-- name: print the directory contents
+- name: print directory content
   debug:
     msg: "{{ directory_contents }}"
 
-- name: delete the discovered contents
+- name: Delete the discovered contents
   ansible.builtin.file:
     path: "{{ item.path }}"
     state: absent
   loop: "{{ directory_contents.files }}"
 
-- name: download frontend
+- name: download frontend application
   get_url:
     url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip
     dest: /tmp/frontend.zip
@@ -38,12 +38,13 @@
 - name: unzip frontend
   unarchive:
     src: /tmp/frontend.zip
-    dest: /usr/share/nginx/html
+    dest: /usr/share/nginx/html/
     remote_src: yes
 
-- name: copy roboshop configuration
+- name: copy roboshop config
   template:
     src: roboshop.conf.j2
     dest: /etc/nginx/default.d/roboshop.conf
   notify: restart nginx
 
+  
