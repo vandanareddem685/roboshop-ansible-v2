@@ -3,6 +3,10 @@
     name: common
     tasks_from: app-setup
 
+- name: java setup
+  include_role:
+    name: common
+    tasks_from: java
 
 - name: check cities data exists or not
   command: mysql -h "{{ mysql_host }}" -u root -p"{{ mysql_root_password }}" -N -B -e "SELECT COUNT(*) FROM cities.cities;"
@@ -21,7 +25,6 @@
 
 - name: create app user in mysql
   shell: mysql -h "{{ mysql_host }}" -u root -p{{ mysql_root_password }} < /app/db/app-user.sql
-
 - name: copy shipping service
   include_role:
     name: common
