@@ -8,12 +8,13 @@
     name: common
     tasks_from: nodejs
 
-- name: systemd setup
+- name: systemd-setup
   include_role:
     name: common
-    tasks_form: systemd-setup
+    tasks_from: systemd-setup
 
-- name: restart the service
+- name: restart service
   include_role:
     name: common
     tasks_from: restart
+
